@@ -13,6 +13,9 @@ backend/data/*.db
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
+frontend/.next/
+frontend/playwright-report/
+frontend/test-results/
 
 # User generated content
 uploads/*

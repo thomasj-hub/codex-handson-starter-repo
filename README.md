@@ -1,38 +1,53 @@
-# codex-handson-starter-repo
-Starter repo for ADs' codex vibe coding session
+# LogoForge
 
-## Objective
-Create a simple web app involving image gen that could help one of your clients. Some ideas for inspiration:
-- Product images for ecommerce platforms such as Amazon/Shopee, etc
-- Posters for marketing
-- Workflow diagram to visualise business process
-- Charcter turnaround sheets for movie / anime production
+LogoForge is a Next.js (App Router) web app that helps founders generate AI-powered logo concepts with a guided brief, strong prompt builder, and transparent downloads. All OpenAI calls run server-side; the browser never sees your API key.
 
-## Setup steps (ask SA/SEs to help with this setup if needed)
-- in terminal, type `python3 -m venv .venv`
-- `source .venv/bin/activate`
-- `pip install -r requirements.txt`
-- `cp .env.example .env`
-- replace `OPENAI_API_KEY` in .env with actual OpenAI API Key
+## Features
+- Guided logo brief with React Hook Form + Zod validation
+- Policy guardrails to deter brand-copy prompts
+- Prompt builder tuned for flat/vector-like logos
+- `/api/logo/generate` route powered by `gpt-image-1`
+- Results grid with quick iteration hints, PNG + ZIP exports (multi-size)
+- Local history (per browser session) with reopen support
+- Basic rate limiting and structured error states
+- Tests: Vitest unit for the prompt builder + Playwright smoke E2E
 
-## Starter Prompt for Codex
-```
-## Objective
-Your task is to create a simple web app with Python backend and React frontend, that uses OpenAI's image-gen-1 model to edit uploaded image based on user prompt
+## Getting started
+1. Install dependencies
+   ```bash
+   cd frontend
+   npm install
+   ```
+2. Create an environment file
+   ```bash
+   cp ../.env.example .env.local
+   # add your OpenAI API key
+   ```
+3. Run the dev server
+   ```bash
+   npm run dev
+   ```
+   The app runs at http://localhost:3000.
 
-## Frontend requirements
-1. 2 columns, 1 column for taking in the prompt to generate the image, display the image. The other column takes in the generated image, with a prompt, to show the edited image
+## Environment variables
+- `OPENAI_API_KEY` (required): OpenAI API key used by the server route
+- `LOGO_FORGE_RATE_LIMIT` (optional): requests per IP per minute (default 20)
 
-## Backend requirements
-1. Two functions to create and edit image based on image-gen-1 model is available in the utils.py folder
-    1. `create_image` generates the image from image-gen-1 model, based on the input prompt and the desired output size. It returns the generated image in bytes format
-    2. `edit_image` edits the image based on image-gen-1 model, taking in the editting prompt and the image bytes and returns the edited image in bytes
+## Testing
+- Unit tests (Vitest):
+  ```bash
+  npm test
+  ```
+- E2E smoke (Playwright):
+  ```bash
+  npm run test:e2e
+  ```
+  The suite mocks `/api/logo/generate` to avoid real API calls.
 
-## Folder access
-- edits the code in /backend and /frontend folder. 
-- add all the necessary files for setup (e.g., package.json etc) at root folder
-- strictly no access / edits in other folders
-```
+## Notes
+- History is stored in `localStorage` and capped at 30 generations.
+- Downloads are client-side; ZIP bundles include multiple favicon-ready sizes.
+- Disclaimers remind users to avoid trademarked brands and to run their own trademark searches.
 
-## Output from Starter prompt - based on 5.1-codex-max, medium effort 
-![alt text](example.png)
+## Legacy backend
+The `backend/` directory contains a simple Python utility for image generation and remains untouched by the Next.js app. The UI and API described above live entirely in `frontend/`.
